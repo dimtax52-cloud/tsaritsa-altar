@@ -214,7 +214,7 @@ export async function renderAltarToDataUrl(
 
   // --- /genshin/ counter plate, top-left corner ---
   const px = 40;
-  const py = 105;
+  const py = 1405;
   ctx.save();
   ctx.fillStyle = 'rgba(10, 28, 44, 0.6)';
   ctx.strokeStyle = 'rgba(191,230,255,0.3)';
