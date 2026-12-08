@@ -7,13 +7,14 @@ import { flushSync } from 'react-dom';
 const W = 1920;
 const H = 1080;
 
-async function loadVideoFrame(video: HTMLVideoElement): Promise<HTMLImageElement | null> {
+async function loadVideoFrame(source: HTMLVideoElement | HTMLImageElement): Promise<HTMLImageElement | null> {
+  if (source instanceof HTMLImageElement) return source;
   try {
     const c = document.createElement('canvas');
-    c.width = video.videoWidth;
-    c.height = video.videoHeight;
+    c.width = source.videoWidth;
+    c.height = source.videoHeight;
     if (!c.width || !c.height) return null;
-    c.getContext('2d')!.drawImage(video, 0, 0);
+    c.getContext('2d')!.drawImage(source, 0, 0);
     const img = new Image();
     const url = c.toDataURL('image/png');
     await new Promise<void>((resolve, reject) => {
@@ -25,6 +26,8 @@ async function loadVideoFrame(video: HTMLVideoElement): Promise<HTMLImageElement
   } catch {
     return null;
   }
+}
+
 }
 
 async function loadAvatar(url: string): Promise<HTMLImageElement | null> {
