@@ -28,7 +28,6 @@ async function loadVideoFrame(source: HTMLVideoElement | HTMLImageElement): Prom
   }
 }
 
-}
 
 async function loadAvatar(url: string): Promise<HTMLImageElement | null> {
   return new Promise((resolve) => {
