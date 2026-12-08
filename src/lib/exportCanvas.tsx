@@ -138,13 +138,16 @@ export async function renderAltarToDataUrl(
   }
 
   // --- Filled altar cells with icon/avatar, UID digits and C/R badge ---
+    // --- Filled altar cells with icon/avatar, UID digits and C/R badge ---
   const S = 74;
   const half = S / 2;
+  const exportSlots = buildExportSlots(slots.length);
   for (let i = 0; i < slots.length; i++) {
     const entry = bySlot[i];
-    if (!entry) continue;
-    const x = (slots[i].x / 100) * W;
-    const y = (slots[i].y / 100) * H;
+    if (!entry || !exportSlots[i]) continue;
+    const x = (exportSlots[i].x / 100) * W;
+    const y = (exportSlots[i].y / 100) * H;
+
 
     ctx.save();
     ctx.translate(x, y);
