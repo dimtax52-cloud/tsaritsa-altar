@@ -352,7 +352,7 @@ export default function App() {
     try {
       const bg = new Image();
       bg.crossOrigin = 'anonymous';
-      bg.src = '/export-bg.png';
+      bg.src = '/export-bg.jpg';
       await new Promise<void>((res, rej) => {
         bg.onload = () => res();
         bg.onerror = () => rej(new Error('bg load failed'));
