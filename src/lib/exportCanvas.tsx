@@ -28,7 +28,6 @@ async function loadVideoFrame(source: HTMLVideoElement | HTMLImageElement): Prom
   }
 }
 
-
 async function loadAvatar(url: string): Promise<HTMLImageElement | null> {
   return new Promise((resolve) => {
     const img = new Image();
@@ -62,7 +61,7 @@ async function renderIconToImage(icon: string, color: string, px: number): Promi
   const svgEl = host.querySelector('svg');
   let out: HTMLCanvasElement | null = null;
   if (svgEl) {
-    svgEl.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+    svgEl.setAttribute('xmlns', 'http://w3.org');
     svgEl.setAttribute('width', String(px));
     svgEl.setAttribute('height', String(px));
     svgEl.querySelectorAll('[stroke]').forEach((el) => el.setAttribute('stroke', color));
@@ -88,7 +87,7 @@ async function renderIconToImage(icon: string, color: string, px: number): Promi
 }
 
 export async function renderAltarToDataUrl(
-  video: HTMLVideoElement | null,
+  video: HTMLVideoElement | HTMLImageElement | null,
   slots: CellSlot[],
   bySlot: (AltarEntry | null)[],
   totals: { total: number; c6: number }
@@ -99,14 +98,16 @@ export async function renderAltarToDataUrl(
   const ctx = canvas.getContext('2d');
   if (!ctx) throw new Error('no 2d context');
 
-  // --- Final video frame, drawn object-cover across the full canvas ---
+  // --- Final video or image background, drawn object-cover across the full canvas ---
   let drewFrame = false;
-  if (video && video.videoWidth > 0) {
+  const srcW = video instanceof HTMLImageElement ? video.naturalWidth : video?.videoWidth ?? 0;
+  const srcH = video instanceof HTMLImageElement ? video.naturalHeight : video?.videoHeight ?? 0;
+  if (video && srcW > 0 && srcH > 0) {
     const frame = await loadVideoFrame(video);
     if (frame) {
-      const scale = Math.max(W / video.videoWidth, H / video.videoHeight);
-      const dw = video.videoWidth * scale;
-      const dh = video.videoHeight * scale;
+      const scale = Math.max(W / srcW, H / srcH);
+      const dw = srcW * scale;
+      const dh = srcH * scale;
       ctx.drawImage(frame, (W - dw) / 2, (H - dh) / 2, dw, dh);
       drewFrame = true;
     }
