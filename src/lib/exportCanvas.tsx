@@ -6,6 +6,22 @@ import { flushSync } from 'react-dom';
 
 const W = 1920;
 const H = 1080;
+function buildExportSlots(count: number): { x: number; y: number }[] {
+  const out: { x: number; y: number }[] = [];
+  const cols = Array.of(6, 13, 20, 27, 34, 41, 48, 55);
+  const rows = 10;
+  for (let r = 0; r < rows && out.length < count; r++) {
+    for (let c = 0; c < cols.length && out.length < count; c++) {
+      if (r < 2 && c < 3) continue;
+      const offsetX = r % 2 === 1 ? 2.5 : 0;
+      out.push({
+        x: cols[c] + offsetX,
+        y: 12 + r * 8.6,
+      });
+    }
+  }
+  return out;
+}
 
 async function loadVideoFrame(source: HTMLVideoElement | HTMLImageElement): Promise<HTMLImageElement | null> {
   if (source instanceof HTMLImageElement) return source;
