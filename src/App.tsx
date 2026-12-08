@@ -348,10 +348,18 @@ export default function App() {
     []
   );
 
-  const handleDownload = useCallback(async () => {
+    const handleDownload = useCallback(async () => {
     try {
+      const bg = new Image();
+      bg.crossOrigin = 'anonymous';
+      bg.src = '/export-bg.png';
+      await new Promise<void>((res, rej) => {
+        bg.onload = () => res();
+        bg.onerror = () => rej(new Error('bg load failed'));
+      });
+
       const url = await renderAltarToDataUrl(
-        videoRef.current,
+        bg as unknown as HTMLVideoElement,
         actSlots,
         actBySlot,
         { total: actBySlot.filter(Boolean).length, c6: actBySlot.filter((e) => e?.constellation === 6).length }
@@ -363,7 +371,8 @@ export default function App() {
     } catch {
       alert('Не удалось сохранить скриншот. Попробуйте ещё раз.');
     }
-  }, [actBySlot, actSlots, totals, act]);
+  }, [actBySlot, actSlots, act]);
+
 
   const handleAdminUpdate = useCallback(
     async (id: string, patch: Partial<AltarEntry> & { new_avatar_url?: string | null }) => {
