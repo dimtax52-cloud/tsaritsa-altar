@@ -604,7 +604,7 @@ export default function App() {
                           className="text-sky-100 mb-0.5 
                           style={{ width: 22, height: 22 }}
                         />
-                      )}
+                      )
                       <span
                         className="font-mono font-extrabold leading-none text-white"
                         style={{
