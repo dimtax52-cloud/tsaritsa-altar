@@ -115,13 +115,12 @@ function useTilt(enabled: boolean, gyro: boolean) {
     const tick = () => {
       current.current.x += (target.current.x - current.current.x) * 0.04;
       current.current.y += (target.current.y - current.current.y) * 0.04;
-       layers.current.forEach((el, key) => {
-   const [depth] = key.split(':').map(Number);
-   el.style.transform = `translate3d(${(current.current.x * depth * amp.current).toFixed(2)}px, ${(
-     current.current.y * depth * amp.current
-   ).toFixed(2)}px, 0)`;
- });
-
+      layers.current.forEach((el, key) => {
+        const [depth, rotY, rotX] = key.split(':').map(Number);
+        el.style.transform = `perspective(1100px) translate3d(${current.current.x * depth * amp.current}px, ${
+          current.current.y * depth * amp.current
+        }px, 0) rotateY(${current.current.x * rotY * amp.current}deg) rotateX(${-current.current.y * rotX * amp.current}deg)`;
+      });
       requestAnimationFrame(tick);
     };
     requestAnimationFrame(tick);
@@ -142,15 +141,6 @@ function useTilt(enabled: boolean, gyro: boolean) {
 
 export default function App() {
   const [act, setAct] = useState<1 | 2>(1);
-    const [quoteIdx, setQuoteIdx] = useState(0);
-
-  useEffect(() => {
-    const msgList = entries.filter((e) => e.message);
-    if (msgList.length <= 1) return;
-    const t = setInterval(() => setQuoteIdx((i) => (i + 1) % msgList.length), 5000);
-    return () => clearInterval(t);
-  }, [entries]);
-
   const [cellsIn, setCellsIn] = useState(false);
   const [sceneReady, setSceneReady] = useState(false); // видео текущего акта дошло до финала
   const [entries, setEntries] = useState<AltarEntry[]>([]);
@@ -555,16 +545,14 @@ export default function App() {
       </div>
 
       {/* Средний слой: метель (на тач-устройствах — лёгкий снегопад) */}
-      <div {...midBind} className="absolute -inset-6 pointer-events-none transform-gpu">
-
+      <div {...midBind} className="absolute -inset-6 pointer-events-none">
         <Snowfall count={isTouch ? 12 : 30} totalPower={isTouch ? 0 : totalPower} storm={sceneReady && !isTouch} />
       </div>
      
 
 
       {/* Передний слой: значки анонов и лёгкие парящие снежинки (на тач-устройствах — меньше) */}
-      <div {...frontBind} className="absolute -inset-3 transform-gpu">
-
+      <div {...frontBind} className="absolute -inset-3">
         <div className="absolute inset-0 pointer-events-none">
           <Snowfall count={isTouch ? 8 : 0} totalPower={0} storm={false} />
         </div>
@@ -611,10 +599,10 @@ export default function App() {
                       ) : (
                         <IconByKey
                           icon={entry.icon}
-                          className="text-sky-100 mb-0.5 "
+                          className="text-sky-100 mb-0.5 drop-shadow-[0_0_6px_rgba(140,220,255,0.9)]"
                           style={{ width: 22, height: 22 }}
                         />
-                        )}
+                      )}
                       <span
                         className="font-mono font-extrabold leading-none text-white"
                         style={{
@@ -746,31 +734,6 @@ export default function App() {
           Записаться
         </button>
       )}
-      
-       {/* Цитаты записавшихся снизу экрана */}
-      {sceneReady && (() => {
-        const msgList = entries.filter((e) => e.message);
-        if (msgList.length === 0) return null;
-        const cur = msgList.at(quoteIdx % msgList.length);
-        if (!cur) return null;
-        return (
-          <div className="fixed bottom-3 left-1/2 -translate-x-1/2 z-20 max-w-2xl px-5 py-2 bg-[#071324]/80 border border-sky-200/20 rounded-full pointer-events-auto max-[768px]:hidden">
-            <button
-              key={cur.id}
-              onClick={() => setSelected(cur)}
-              className="flex items-center gap-2 text-xs text-sky-100 hover:text-white fade-in"
-            >
-              <span className="text-sky-300">❄</span>
-              <span className="font-mono font-bold text-sky-200">{cur.uid_suffix}</span>
-              <span className="text-[10px] px-1.5 rounded-full bg-sky-500/20 text-sky-200">
-                C{cur.constellation}R{cur.refinement}
-              </span>
-              <span className="italic text-sky-50 truncate max-w-md">«{cur.message}»</span>
-            </button>
-          </div>
-        );
-      })()}
-
 
       {/* Admin lock bottom-right */}
       <div
