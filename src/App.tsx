@@ -601,7 +601,7 @@ export default function App() {
                       ) : (
                         <IconByKey
                           icon={entry.icon}
-                          className="text-sky-100 mb-0.5 
+                          className="text-sky-100 mb-0.5 "
                           style={{ width: 22, height: 22 }}
                         />
                         )}
