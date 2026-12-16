@@ -747,34 +747,29 @@ export default function App() {
         </button>
       )}
       
-      {/* Бегущая строка пожеланий снизу экрана */}
-      {sceneReady && entries.some((e) => e.message) && (
-        <div className="fixed bottom-3 left-[48%] -translate-x-1/2 z-20 w-[88vw] max-w-6xl overflow-hidden glass rounded-full py-2 px-4 pointer-events-auto max-[768px]:hidden">
-
-          <div className="animate-altar-marquee gap-8 items-center text-xs text-sky-100/90">
-            {[...entries.filter((e) => e.message), ...entries.filter((e) => e.message)].map((e, idx) => (
-              <button
-                key={`${e.id}-${idx}`}
-                onClick={() => setSelected(e)}
-                className="inline-flex items-center gap-1.5 hover:text-white transition-colors shrink-0"
-              >
-                <span className="text-sky-300">❄</span>
-                <span className="font-mono font-bold text-sky-200">{e.uid_suffix}</span>
-                <span
-                  className={`text-[10px] px-1.5 py-0.2 rounded-full ${
-                    e.constellation === 6
-                      ? 'bg-amber-500/30 text-amber-200 border border-amber-300/40'
-                      : 'bg-sky-500/20 text-sky-200'
-                  }`}
-                >
-                  C{e.constellation}R{e.refinement}
-                </span>
-                <span className="italic text-sky-50">«{e.message}»</span>
-              </button>
-            ))}
+           {/* Цитаты записавшихся снизу экрана */}
+      {sceneReady && (() => {
+        const msgList = entries.filter((e) => e.message);
+        const cur = msgList[quoteIdx % msgList.length];
+        if (!cur) return null;
+        return (
+          <div className="fixed bottom-3 left-1/2 -translate-x-1/2 z-20 max-w-2xl px-5 py-2 bg-[#071324]/80 border border-sky-200/20 rounded-full pointer-events-auto max-[768px]:hidden">
+            <button
+              key={cur.id}
+              onClick={() => setSelected(cur)}
+              className="flex items-center gap-2 text-xs text-sky-100 hover:text-white fade-in"
+            >
+              <span className="text-sky-300">❄</span>
+              <span className="font-mono font-bold text-sky-200">{cur.uid_suffix}</span>
+              <span className="text-[10px] px-1.5 rounded-full bg-sky-500/20 text-sky-200">
+                C{cur.constellation}R{cur.refinement}
+              </span>
+              <span className="italic text-sky-50 truncate max-w-md">«{cur.message}»</span>
+            </button>
           </div>
-        </div>
-      )}
+        );
+      })()}
+
 
       {/* Admin lock bottom-right */}
       <div
