@@ -374,27 +374,31 @@ export default function App() {
   }, [actBySlot, actSlots, act]);
 
 
-  const handleAdminUpdate = useCallback(
+    const handleAdminUpdate = useCallback(
     async (id: string, patch: Partial<AltarEntry> & { new_avatar_url?: string | null }) => {
       const pass = adminPass || window.prompt('Пароль администратора:') || '';
-      const { data, error } = await supabase.rpc('admin_update_entry', {
+      const payload: Record<string, unknown> = {
         pass,
         entry_id: id,
         new_constellation: patch.constellation ?? 0,
         new_refinement: patch.refinement ?? 0,
         new_icon: patch.icon ?? 'snowflake',
         new_message: patch.message ?? null,
-        new_avatar_url: patch.new_avatar_url ?? null,
-      });
+      };
+      if (patch.new_avatar_url !== undefined) {
+        payload.new_avatar_url = patch.new_avatar_url;
+      }
+
+      const { data, error } = await supabase.rpc('admin_update_entry', payload);
       if (error || !data) {
-        setAdminError('Неверный пароль');
-        setShowAdmin(false);
+        alert(error?.message || 'Не удалось сохранить изменения');
         return;
       }
       setEntries((prev) => prev.map((e) => (e.id === id ? (data as AltarEntry) : e)));
     },
     [adminPass]
   );
+
 
   const handleAdminDelete = useCallback(
     async (id: string) => {
