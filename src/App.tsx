@@ -115,12 +115,13 @@ function useTilt(enabled: boolean, gyro: boolean) {
     const tick = () => {
       current.current.x += (target.current.x - current.current.x) * 0.04;
       current.current.y += (target.current.y - current.current.y) * 0.04;
-      layers.current.forEach((el, key) => {
-        const [depth, rotY, rotX] = key.split(':').map(Number);
-        el.style.transform = `perspective(1100px) translate3d(${current.current.x * depth * amp.current}px, ${
-          current.current.y * depth * amp.current
-        }px, 0) rotateY(${current.current.x * rotY * amp.current}deg) rotateX(${-current.current.y * rotX * amp.current}deg)`;
-      });
+         layers.current.forEach((el, key) => {
+     const [depth, rotY, rotX] = key.split(':').map(Number);
+     el.style.transform = `perspective(1100px) translate3d(${current.current.x * depth * amp.current}px, ${
+       current.current.y * depth * amp.current
+     }px, 0) rotateY(${current.current.x * rotY * amp.current}deg) rotateX(${-current.current.y * rotX * amp.current}deg)`;
+   });
+
       requestAnimationFrame(tick);
     };
     requestAnimationFrame(tick);
