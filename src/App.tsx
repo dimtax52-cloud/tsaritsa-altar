@@ -142,6 +142,15 @@ function useTilt(enabled: boolean, gyro: boolean) {
 
 export default function App() {
   const [act, setAct] = useState<1 | 2>(1);
+    const [quoteIdx, setQuoteIdx] = useState(0);
+
+  useEffect(() => {
+    const msgList = entries.filter((e) => e.message);
+    if (msgList.length <= 1) return;
+    const t = setInterval(() => setQuoteIdx((i) => (i + 1) % msgList.length), 5000);
+    return () => clearInterval(t);
+  }, [entries]);
+
   const [cellsIn, setCellsIn] = useState(false);
   const [sceneReady, setSceneReady] = useState(false); // видео текущего акта дошло до финала
   const [entries, setEntries] = useState<AltarEntry[]>([]);
