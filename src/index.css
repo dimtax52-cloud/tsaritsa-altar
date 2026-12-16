@@ -389,7 +389,7 @@ select.input-ice option {
 .animate-altar-marquee {
   display: flex;
   width: max-content;
-  animation: altar-marquee 45s linear infinite;
+  animation: altar-marquee 90s linear infinite;
 }
 
 .animate-altar-marquee:hover {
