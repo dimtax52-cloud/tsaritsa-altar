@@ -380,4 +380,9 @@ select.input-ice option {
   box-shadow: 0 0 14px rgba(56, 189, 248, 0.75), inset 0 0 8px rgba(186, 230, 253, 0.45);
   border-color: rgba(125, 211, 252, 0.95);
 }
+.slot-filled,
+.slot-empty {
+  will-change: transform;
+  contain: layout style paint;
+}
 
