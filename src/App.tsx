@@ -553,7 +553,8 @@ export default function App() {
 
 
       {/* Передний слой: значки анонов и лёгкие парящие снежинки (на тач-устройствах — меньше) */}
-      <div {...frontBind} className="absolute -inset-3">
+      <div {...frontBind} className="absolute -inset-3 transform-gpu">
+
         <div className="absolute inset-0 pointer-events-none">
           <Snowfall count={isTouch ? 8 : 0} totalPower={0} storm={false} />
         </div>
