@@ -381,3 +381,17 @@ select.input-ice option {
   border-color: rgba(125, 211, 252, 0.95);
 }
 
+@keyframes altar-marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-altar-marquee {
+  display: flex;
+  width: max-content;
+  animation: altar-marquee 45s linear infinite;
+}
+
+.animate-altar-marquee:hover {
+  animation-play-state: paused;
+}
