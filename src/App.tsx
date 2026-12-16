@@ -111,6 +111,9 @@ function useTilt(enabled: boolean, gyro: boolean) {
 
   const start = useCallback(() => {
     if (running.current) return;
+        target.current = { x: 0, y: 0 };
+    current.current = { x: 0, y: 0 };
+
     running.current = true;
     const tick = () => {
       current.current.x += (target.current.x - current.current.x) * 0.04;
