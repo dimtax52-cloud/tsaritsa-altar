@@ -747,10 +747,11 @@ export default function App() {
         </button>
       )}
       
-           {/* Цитаты записавшихся снизу экрана */}
+       {/* Цитаты записавшихся снизу экрана */}
       {sceneReady && (() => {
         const msgList = entries.filter((e) => e.message);
-        const cur = msgList[quoteIdx % msgList.length];
+        if (msgList.length === 0) return null;
+        const cur = msgList.at(quoteIdx % msgList.length);
         if (!cur) return null;
         return (
           <div className="fixed bottom-3 left-1/2 -translate-x-1/2 z-20 max-w-2xl px-5 py-2 bg-[#071324]/80 border border-sky-200/20 rounded-full pointer-events-auto max-[768px]:hidden">
