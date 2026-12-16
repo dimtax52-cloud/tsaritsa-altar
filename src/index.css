@@ -383,6 +383,6 @@ select.input-ice option {
 .slot-filled,
 .slot-empty {
   will-change: transform;
-  contain: layout style paint;
+
 }
 
