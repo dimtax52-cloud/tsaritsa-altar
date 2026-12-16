@@ -737,7 +737,8 @@ export default function App() {
       
       {/* Бегущая строка пожеланий снизу экрана */}
       {sceneReady && entries.some((e) => e.message) && (
-        <div className="fixed bottom-3 left-1/2 -translate-x-1/2 z-20 w-[62vw] max-w-3xl overflow-hidden glass rounded-full py-1.5 px-3 pointer-events-auto max-[768px]:hidden">
+        <div className="fixed bottom-3 left-[48%] -translate-x-1/2 z-20 w-[88vw] max-w-6xl overflow-hidden glass rounded-full py-2 px-4 pointer-events-auto max-[768px]:hidden">
+
           <div className="animate-altar-marquee gap-8 items-center text-xs text-sky-100/90">
             {[...entries.filter((e) => e.message), ...entries.filter((e) => e.message)].map((e, idx) => (
               <button
