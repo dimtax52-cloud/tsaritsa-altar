@@ -546,7 +546,8 @@ export default function App() {
       </div>
 
       {/* Средний слой: метель (на тач-устройствах — лёгкий снегопад) */}
-      <div {...midBind} className="absolute -inset-6 pointer-events-none">
+      <div {...midBind} className="absolute -inset-6 pointer-events-none transform-gpu">
+
         <Snowfall count={isTouch ? 12 : 30} totalPower={isTouch ? 0 : totalPower} storm={sceneReady && !isTouch} />
       </div>
      
